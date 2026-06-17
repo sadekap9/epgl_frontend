@@ -420,7 +420,7 @@ export default function Services() {
                       {[
                         { title: '☀️ Solar Commons', val: 'Sensor Streetlights & Masts' },
                         { title: '🌧️ Hydrological Capture', val: 'Rainwater Flooding Mitigation' },
-                        { title: '🐾 Animal Welfare', val: 'Supreme Court Shelters' },
+                        { title: '🐾 Animal Welfare', val: 'Rescue, Vaccinate & Adopt' },
                         { title: '♻️ Reject Wastewater', val: 'Finances Plant Maintenance' },
                       ].map((item, idx) => (
                         <Box key={idx} sx={{ p: 1.5, borderRadius: '12px', border: '1px solid rgba(15, 23, 42, 0.05)', bgcolor: 'rgba(212, 168, 67, 0.02)' }}>

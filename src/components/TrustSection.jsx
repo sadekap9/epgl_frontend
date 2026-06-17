@@ -191,7 +191,7 @@ export default function TrustSection() {
                         {client.name}
                       </Typography>
                       <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 500, fontSize: '0.72rem' }}>
-                        Partner since {client.since}
+                        Serving since {client.since}
                       </Typography>
                     </Box>
 

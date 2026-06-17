@@ -609,11 +609,11 @@ export default function AboutUs() {
                       <stop offset="100%" stopColor="#b78a2a" />
                     </linearGradient>
                   </defs>
-                  
+
                   <circle cx="80" cy="80" r="75" fill="url(#avatarGlow)" />
                   <circle cx="80" cy="80" r="65" fill="url(#bgGrad)" stroke="rgba(212, 168, 67, 0.15)" strokeWidth="1.5" />
                   <circle cx="80" cy="65" r="30" fill="rgba(212, 168, 67, 0.08)" />
-                  
+
                   {/* Suit */}
                   <path d="M42 135 C 42 108, 62 100, 80 100 C 98 100, 118 108, 118 135" fill="url(#suitGrad)" />
                   {/* Shirt */}
@@ -624,12 +624,12 @@ export default function AboutUs() {
                   <path d="M72 82 C 72 96, 88 96, 88 82" fill="#e2e8f0" />
                   {/* Face */}
                   <circle cx="80" cy="62" r="23" fill="#cbd5e1" />
-                  
+
                   {/* Glasses */}
                   <rect x="66" y="57" width="11" height="7" rx="1.5" stroke="#d4a843" strokeWidth="1.2" fill="rgba(255,255,255,0.15)" />
                   <rect x="83" y="57" width="11" height="7" rx="1.5" stroke="#d4a843" strokeWidth="1.2" fill="rgba(255,255,255,0.15)" />
                   <line x1="77" y1="60" x2="83" y2="60" stroke="#d4a843" strokeWidth="1.2" />
-                  
+
                   {/* Hair / Beard */}
                   <path d="M57 62 C 57 47, 63 39, 80 39 C 97 39, 103 47, 103 62" stroke="#f1f5f9" strokeWidth="2.5" strokeLinecap="round" />
                   <path d="M69 82 C 74 87, 86 87, 91 82" stroke="#f1f5f9" strokeWidth="2.5" strokeLinecap="round" fill="none" />
@@ -648,7 +648,7 @@ export default function AboutUs() {
               >
                 Deepinder Mohan
               </Typography>
-              
+
               <Typography
                 variant="subtitle2"
                 sx={{
@@ -730,7 +730,7 @@ export default function AboutUs() {
                 >
                   Executive Credentials
                 </Box>
-                
+
                 <Typography
                   variant="h5"
                   sx={{
@@ -778,18 +778,18 @@ export default function AboutUs() {
                   {[
                     {
                       year: '1978',
-                      inst: 'Punjab Agricultural University (PAU)',
-                      desc: 'B.Sc. in Agricultural Engineering. Groundwork in hydrology and local resource conservation.',
+                      inst: 'Punjab Agricultural University',
+                      desc: '(PAU) - Agricultural Engineering.',
                     },
                     {
                       year: '1982',
-                      inst: 'Indian Institute of Management, Ahmedabad (IIM-A)',
-                      desc: 'MBA / PGDM. Core execution strategies for scaling B2B networks and community systems.',
+                      inst: 'Indian Institute of Management, Ahmedabad',
+                      desc: '(IIM-A) - Fellowship Management.',
                     },
                     {
                       year: '2008',
-                      inst: 'Santa Clara University (SCU)',
-                      desc: 'Social Entrepreneurship Study. Validated and digitized the circular water-waste financing model.',
+                      inst: 'Santa Clara University',
+                      desc: '(SCU) - Social Entrepreneurial Execution.',
                     },
                   ].map((edu, idx) => (
                     <Box
