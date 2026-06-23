@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Box } from '@mui/material';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -12,6 +12,9 @@ import PartnershipPathways from './components/PartnershipPathways';
 import Footer from './components/Footer';
 
 function App() {
+  const [selectedType, setSelectedType] = useState('');
+  const [step, setStep] = useState(1);
+
   // Scroll-reveal animation observer
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -59,7 +62,7 @@ function App() {
     <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', width: '100%' }}>
       <Navbar />
       <Box component="main" sx={{ flex: 1 }}>
-        <Hero />
+        <Hero setSelectedType={setSelectedType} setStep={setStep} />
         <ImpactTicker />
         <ExpertiseMatrix />
         <div className="section-divider" />
@@ -69,7 +72,12 @@ function App() {
         <div className="section-divider" />
         <TrustSection />
         <div className="section-divider" />
-        <ServiceRequest />
+        <ServiceRequest
+          selectedType={selectedType}
+          setSelectedType={setSelectedType}
+          step={step}
+          setStep={setStep}
+        />
         <div className="section-divider" />
         <PartnershipPathways />
       </Box>

@@ -24,7 +24,7 @@ const navLinks = [
   { label: 'HOME', href: '#home' },
   { label: 'ABOUT US', href: '#about' },
   { label: 'SERVICES', href: '#services' },
-  { label: 'TRUST', href: '#trust' },
+  // { label: 'TRUST', href: '#trust' },
   { label: 'PARTNERS', href: '#partners' },
   { label: 'CONTACT US', href: '#contact' },
 ];
