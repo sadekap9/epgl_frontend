@@ -80,8 +80,8 @@ export default function Services() {
       component="section"
       id="services"
       sx={{
-        pt: { xs: 6, md: 8 },
-        pb: { xs: 10, md: 14 },
+        pt: { xs: 5, md: 6 },
+        pb: { xs: 8, md: 10 },
         backgroundColor: '#ffffff',
       }}
     >
@@ -119,7 +119,7 @@ export default function Services() {
           <Typography
             variant="h2"
             sx={{
-              fontSize: { xs: '2.1rem', sm: '2.5rem', md: '2.85rem' },
+              fontSize: { xs: '1.85rem', sm: '2.2rem', md: '2.5rem' },
               fontWeight: 900,
               mb: 2,
               color: '#0f172a',
@@ -133,8 +133,10 @@ export default function Services() {
             variant="body1"
             sx={{
               color: '#475569',
-              fontSize: { xs: '0.95rem', md: '1.05rem' },
-              lineHeight: 1.7,
+              fontSize: { xs: '0.95rem', md: '1.02rem' },
+              lineHeight: 1.6,
+              maxWidth: '650px',
+              mx: 'auto',
             }}
           >
             Deep-dive into each service vertical engineered for national-scale impact.
@@ -228,13 +230,13 @@ export default function Services() {
               >
                 {pillar.badge}
               </Box>
-              <Typography variant="h3" sx={{ fontWeight: 900, fontSize: { xs: '1.8rem', md: '2.2rem' }, mb: 2, color: '#0f172a', letterSpacing: '-0.02em' }}>
+              <Typography variant="h3" sx={{ fontWeight: 900, fontSize: { xs: '1.6rem', md: '1.95rem' }, mb: 2, color: '#0f172a', letterSpacing: '-0.02em' }}>
                 {pillar.title}
               </Typography>
-              <Typography variant="h6" sx={{ color: pillar.color, fontWeight: 800, fontSize: '1.2rem', mb: 3, letterSpacing: '-0.01em' }}>
+              <Typography variant="h6" sx={{ color: pillar.color, fontWeight: 800, fontSize: '1.05rem', mb: 3, letterSpacing: '-0.01em' }}>
                 {pillar.headline}
               </Typography>
-              <Typography variant="body1" sx={{ color: '#475569', mb: 4, lineHeight: 1.75, fontSize: '0.95rem' }}>
+              <Typography variant="body1" sx={{ color: '#475569', mb: 4, lineHeight: 1.6, fontSize: '0.95rem', maxWidth: '550px' }}>
                 {pillar.intro}
               </Typography>
             </Grid>
@@ -292,7 +294,7 @@ export default function Services() {
                         </Box>
                       </Box>
 
-                      <Typography variant="h5" sx={{ fontWeight: 850, color: '#0f172a', mb: 1, fontSize: '1.25rem' }}>
+                      <Typography variant="h5" sx={{ fontWeight: 850, color: '#0f172a', mb: 1, fontSize: '1.1rem' }}>
                         Asset Purification Performance
                       </Typography>
                       <Typography variant="body2" sx={{ color: '#64748b', mb: 3.5 }}>
@@ -348,7 +350,7 @@ export default function Services() {
                         </Typography>
                       </Box>
 
-                      <Typography variant="h5" sx={{ fontWeight: 850, color: '#0f172a', mb: 1, fontSize: '1.25rem' }}>
+                      <Typography variant="h5" sx={{ fontWeight: 850, color: '#0f172a', mb: 1, fontSize: '1.1rem' }}>
                         Scientific Forestry Projection
                       </Typography>
                       <Typography variant="body2" sx={{ color: '#64748b', mb: 3.5 }}>
@@ -407,7 +409,7 @@ export default function Services() {
                         </Box>
                       </Box>
 
-                      <Typography variant="h5" sx={{ fontWeight: 850, color: '#0f172a', mb: 1, fontSize: '1.25rem' }}>
+                      <Typography variant="h5" sx={{ fontWeight: 850, color: '#0f172a', mb: 1, fontSize: '1.1rem' }}>
                         Integrated CSR Eco-Hub
                       </Typography>
                       <Typography variant="body2" sx={{ color: '#64748b', mb: 3.5 }}>
@@ -488,10 +490,10 @@ export default function Services() {
                     >
                       {feat.icon}
                     </Box>
-                    <Typography variant="h6" component="h4" sx={{ fontWeight: 800, fontSize: '1.05rem', mb: 1, color: '#0f172a', letterSpacing: '-0.01em' }}>
+                    <Typography variant="h6" component="h4" sx={{ fontWeight: 800, fontSize: '0.95rem', mb: 1, color: '#0f172a', letterSpacing: '-0.01em' }}>
                       {feat.title}
                     </Typography>
-                    <Typography variant="body2" sx={{ color: '#64748b', lineHeight: 1.6, flexGrow: 1, fontSize: '0.85rem' }}>
+                    <Typography variant="body2" sx={{ color: '#64748b', lineHeight: 1.5, flexGrow: 1, fontSize: '0.85rem' }}>
                       {feat.desc}
                     </Typography>
                   </CardContent>

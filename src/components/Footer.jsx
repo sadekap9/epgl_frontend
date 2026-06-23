@@ -1,5 +1,5 @@
 import { Box, Container, Grid, Typography, Link, Divider, Stack } from '@mui/material';
-import logo from '../assets/logos/EPGL LOGO.png';
+import ApartmentIcon from '@mui/icons-material/Apartment';
 
 const quickLinks = [
   { label: 'Home', href: '#home' },
@@ -58,23 +58,21 @@ export default function Footer() {
       />
 
       {/* Main Footer Info */}
-      <Box sx={{ py: { xs: 8, md: 10 }, position: 'relative', zIndex: 2 }}>
+      <Box sx={{ py: { xs: 6, md: 8 }, position: 'relative', zIndex: 2 }}>
         <Container maxWidth="lg">
           <Grid container spacing={5}>
             {/* Brand Column */}
             <Grid size={{ xs: 12, lg: 5 }}>
               <Box sx={{ mb: 3 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2.5 }}>
-                  <img
-                    src={logo}
-                    alt="EPGL Logo"
-                    style={{
-                      height: 44,
-                      filter: 'invert(1)', // Convert black logo to white line art
+                  <ApartmentIcon
+                    sx={{
+                      fontSize: 40,
+                      color: '#ffffff',
                     }}
                   />
                   <Box sx={{ lineHeight: 1.1 }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 900, color: '#ffffff', letterSpacing: '-0.02em', fontSize: '1.2rem' }}>
+                    <Typography variant="subtitle1" sx={{ fontWeight: 900, color: '#ffffff', letterSpacing: '-0.02em', fontSize: '1.05rem' }}>
                       EPGL
                     </Typography>
                     <Typography variant="caption" sx={{ color: '#64748b', fontWeight: 600, fontSize: '0.7rem', letterSpacing: '0.03em' }}>
@@ -139,7 +137,7 @@ export default function Footer() {
                   textTransform: 'uppercase',
                   color: '#ffffff',
                   letterSpacing: '0.06em',
-                  fontSize: '0.8rem',
+                  fontSize: '0.75rem',
                   position: 'relative',
                   '&::after': {
                     content: '""',
@@ -190,7 +188,7 @@ export default function Footer() {
                   textTransform: 'uppercase',
                   color: '#ffffff',
                   letterSpacing: '0.06em',
-                  fontSize: '0.8rem',
+                  fontSize: '0.75rem',
                   position: 'relative',
                   '&::after': {
                     content: '""',
@@ -236,7 +234,7 @@ export default function Footer() {
                   textTransform: 'uppercase',
                   color: '#ffffff',
                   letterSpacing: '0.06em',
-                  fontSize: '0.8rem',
+                  fontSize: '0.75rem',
                   position: 'relative',
                   '&::after': {
                     content: '""',
@@ -286,7 +284,7 @@ export default function Footer() {
       <Divider sx={{ borderColor: 'rgba(255, 255, 255, 0.06)' }} />
 
       {/* Bottom Copyright Bar */}
-      <Box sx={{ py: 4.5, px: 2, position: 'relative', zIndex: 2 }}>
+      <Box sx={{ py: 3.5, px: 2, position: 'relative', zIndex: 2 }}>
         <Container maxWidth="lg">
           <Stack
             direction={{ xs: 'column-reverse', sm: 'row' }}

@@ -16,7 +16,7 @@ const gradientTextAmber = {
   backgroundClip: 'text',
 };
 
-export default function Hero() {
+export default function Hero({ setSelectedType, setStep }) {
   return (
     <Box
       component="section"
@@ -59,7 +59,7 @@ export default function Hero() {
             className="reveal"
             sx={{
               flex: '0 0 auto',
-              width: { xs: '100%', sm: '55%', md: '52%', lg: '50%' },
+              width: { xs: '100%', sm: '65%', md: '60%', lg: '56%' },
               pr: { xs: 2, md: 3 },
               py: { xs: 2, md: 6 },
               zIndex: 2,
@@ -100,26 +100,23 @@ export default function Hero() {
             <Typography
               variant="h1"
               sx={{
-                fontSize: { xs: '2rem', sm: '2.4rem', md: '2.6rem', lg: '3rem' },
+                fontSize: { xs: '1.6rem', sm: '1.9rem', md: '2.2rem', lg: '2.4rem' },
                 fontWeight: 800,
-                lineHeight: 1.15,
-                mb: 2,
-                letterSpacing: '-0.02em',
+                lineHeight: 1.25,
+                mb: 2.5,
+                letterSpacing: '-0.025em',
                 color: '#ffffff',
               }}
             >
-              Engineering<br />
-              Industrial{' '}
+              Engineering Industrial{' '}
               <Box component="span" sx={gradientText}>
                 Sustainability.
               </Box>
-              <br />
-              <Box component="span" sx={{ fontWeight: 400, color: 'rgba(255,255,255,0.65)' }}>
-                Nurturing
-              </Box>
-              <br />
-              <Box component="span" sx={gradientTextAmber}>
-                Ecosystems.
+              <Box component="span" sx={{ display: 'block', mt: 0.5 }}>
+                Nurturing{' '}
+                <Box component="span" sx={gradientTextAmber}>
+                  Ecosystems.
+                </Box>
               </Box>
             </Typography>
 
@@ -150,42 +147,60 @@ export default function Hero() {
             </Typography>
 
             {/* Actions */}
-            <Stack spacing={1.5} sx={{ maxWidth: 380 }}>
+            <Stack spacing={1.5} sx={{ maxWidth: 360 }}>
               <Button
                 variant="contained"
-                color="primary"
                 size="large"
-                onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => {
+                  setSelectedType("breakdown");
+                  setStep(1);
+                  document.querySelector('#service-request')?.scrollIntoView({ behavior: 'smooth' });
+                }}
                 sx={{
-                  py: 1.4,
+                  py: 1,
                   px: 3,
                   fontSize: '0.82rem',
                   fontWeight: 700,
-                  boxShadow: '0 4px 14px rgba(46, 204, 113, 0.3)',
+                  background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
+                  color: '#ffffff',
+                  borderRadius: '10px',
+                  boxShadow: '0 4px 14px rgba(239, 68, 68, 0.25)',
+                  '&:hover': {
+                    background: 'linear-gradient(135deg, #f87171 0%, #ef4444 100%)',
+                    transform: 'translateY(-2px)',
+                    boxShadow: '0 6px 18px rgba(239, 68, 68, 0.35)',
+                  },
+                  transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
                 }}
               >
-                REQUEST A WORKPLACE WATER AUDIT
+                🔧 Report Asset Breakdown / Service Call
               </Button>
               <Button
-                variant="outlined"
+                variant="contained"
                 size="large"
-                onClick={() => document.querySelector('#conversion')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => {
+                  setSelectedType("quote");
+                  setStep(1);
+                  document.querySelector('#service-request')?.scrollIntoView({ behavior: 'smooth' });
+                }}
                 sx={{
-                  py: 1.4,
+                  py: 1,
                   px: 3,
                   fontSize: '0.82rem',
                   fontWeight: 700,
-                  borderWidth: '1.5px',
-                  borderColor: 'rgba(255, 255, 255, 0.3)',
+                  background: 'linear-gradient(135deg, #3498db 0%, #2980b9 100%)',
                   color: '#ffffff',
+                  borderRadius: '10px',
+                  boxShadow: '0 4px 14px rgba(52, 152, 219, 0.25)',
                   '&:hover': {
-                    borderWidth: '1.5px',
-                    borderColor: '#2ecc71',
-                    backgroundColor: 'rgba(46, 204, 113, 0.08)',
+                    background: 'linear-gradient(135deg, #5dade2 0%, #3498db 100%)',
+                    transform: 'translateY(-2px)',
+                    boxShadow: '0 6px 18px rgba(52, 152, 219, 0.35)',
                   },
+                  transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
                 }}
               >
-                CALCULATE YOUR PLOT'S ROI AND CARBON FOOTPRINT
+                📋 Request Commercial Quote
               </Button>
             </Stack>
           </Box>
@@ -210,6 +225,7 @@ export default function Hero() {
                 height: { sm: '70%', md: '80%', lg: '85%' },
                 maxHeight: '600px',
                 width: 'auto',
+                maxWidth: '100%',
                 objectFit: 'contain',
                 filter: 'drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5))',
               }}
@@ -278,7 +294,7 @@ export default function Hero() {
               fontStyle: 'italic',
               fontWeight: 500,
               color: '#ffffff',
-              fontSize: { xs: '1.5rem', sm: '1.9rem', md: '2.1rem', lg: '2.4rem' },
+              fontSize: { xs: '1.35rem', sm: '1.7rem', md: '1.9rem', lg: '2.15rem' },
               lineHeight: 1.4,
               maxWidth: '440px',
               textShadow: '0 4px 16px rgba(0, 0, 0, 0.6)',

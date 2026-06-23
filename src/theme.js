@@ -91,7 +91,7 @@ export const theme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 12,
-          padding: '10px 24px',
+          padding: '8px 20px',
           fontWeight: 600,
           boxShadow: 'none',
           '&:hover': {

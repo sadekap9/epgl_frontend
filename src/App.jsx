@@ -7,7 +7,6 @@ import ExpertiseMatrix from './components/ExpertiseMatrix';
 import AboutUs from './components/AboutUs';
 import Services from './components/Services';
 import TrustSection from './components/TrustSection';
-import ConversionUtilities from './components/ConversionUtilities';
 import ServiceRequest from './components/ServiceRequest';
 import PartnershipPathways from './components/PartnershipPathways';
 import Footer from './components/Footer';
@@ -69,7 +68,6 @@ function App() {
         <Services />
         <div className="section-divider" />
         <TrustSection />
-        <ConversionUtilities />
         <div className="section-divider" />
         <ServiceRequest />
         <div className="section-divider" />

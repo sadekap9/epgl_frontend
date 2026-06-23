@@ -1,23 +1,25 @@
-import { Box, Container, Grid, Typography, Card, CardContent, Avatar } from '@mui/material';
+import { Box, Container, Grid, Typography } from '@mui/material';
 import glaxoLogo from '../assets/GlaxoSmithKline.jpg';
 import hindustanZincLogo from '../assets/hinustan zinc limited.jpg';
-import iciciLogo from '../assets/icici bank.webp';
+import iciciLogo from '../assets/icici.jpg';
 import iimLogo from '../assets/iim ahmedabad.png';
-import kotakLogo from '../assets/kotak mahindra.png';
+import kotakLogo from '../assets/kotak.png';
 import mudraLogo from '../assets/mudra institute.jpeg';
 import arcelorLogo from '../assets/arcelor-mittal-logo-416x274.png';
+import isroLogo from '../assets/isro.png';
+import bsnlLogo from '../assets/bsnl.png';
 import PublicIcon from '@mui/icons-material/Public';
 
 const clients = [
-  { name: 'MICA (Mudra Institute)', since: 2003, logo: mudraLogo },
-  { name: 'ISRO Colony', since: 2004 },
-  { name: 'BSNL Colony', since: 2005 },
-  { name: 'IIM Ahmedabad', since: 2006, logo: iimLogo },
-  { name: 'ICICI Bank', since: 2007, logo: iciciLogo },
-  { name: 'Kotak Mahindra Bank', since: 2008, logo: kotakLogo },
-  { name: 'Hindustan Zinc Limited', since: 2011, logo: hindustanZincLogo },
-  { name: 'GlaxoSmithKline', since: 2012, logo: glaxoLogo },
-  { name: 'ArcelorMittal', since: 2022, logo: arcelorLogo },
+  { name: 'MICA (Mudra Institute)', logo: mudraLogo },
+  { name: 'ISRO Colony', logo: isroLogo },
+  { name: 'BSNL Colony', logo: bsnlLogo },
+  { name: 'IIM Ahmedabad', logo: iimLogo },
+  { name: 'ICICI Bank', logo: iciciLogo },
+  { name: 'Kotak Mahindra Bank', logo: kotakLogo },
+  { name: 'Hindustan Zinc Limited', logo: hindustanZincLogo },
+  { name: 'GlaxoSmithKline', logo: glaxoLogo },
+  { name: 'ArcelorMittal', logo: arcelorLogo },
 ];
 
 const alliances = [
@@ -35,9 +37,26 @@ const gradientTextAmber = {
   backgroundClip: 'text',
 };
 
+const T = {
+  bg: '#ffffff',
+  cardBg: '#f8fafc', // slate-50
+  border: 'rgba(15, 23, 42, 0.08)',
+  borderHover: 'rgba(15, 23, 42, 0.16)',
+  amber: '#d4a843',
+  amberLight: 'rgba(212, 168, 67, 0.04)',
+  amberBorder: 'rgba(212, 168, 67, 0.15)',
+  text: '#0f172a',
+  textSecondary: '#475569',
+  textMuted: '#94a3b8',
+  radius: '24px',
+  radiusSm: '16px',
+  transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+  font: '"Inter", -apple-system, sans-serif',
+};
+
 export default function TrustSection() {
   return (
-    <Box component="section" id="trust" sx={{ py: { xs: 10, md: 14 }, backgroundColor: '#ffffff' }}>
+    <Box component="section" id="trust" sx={{ py: { xs: 7, md: 10 }, backgroundColor: T.bg }}>
       <Container maxWidth="lg">
         {/* Header */}
         <Box
@@ -56,15 +75,15 @@ export default function TrustSection() {
               px: 2,
               py: 0.75,
               borderRadius: '100px',
-              border: '1px solid',
-              borderColor: 'rgba(212, 168, 67, 0.2)',
+              border: '1px solid rgba(212, 168, 67, 0.25)',
               backgroundColor: 'rgba(212, 168, 67, 0.08)',
-              color: '#b78a2a',
-              fontSize: '0.8rem',
-              fontWeight: 600,
+              color: T.amber,
+              fontSize: '0.72rem',
+              fontWeight: 700,
               mb: 2.5,
               textTransform: 'uppercase',
-              letterSpacing: '0.05em',
+              letterSpacing: '0.08em',
+              fontFamily: T.font,
             }}
           >
             Proven Footprint
@@ -72,11 +91,12 @@ export default function TrustSection() {
           <Typography
             variant="h2"
             sx={{
-              fontSize: { xs: '2rem', sm: '2.5rem', md: '2.75rem' },
+              fontSize: 'clamp(1.6rem, 3.5vw, 2.2rem)',
               fontWeight: 800,
               mb: 2,
-              color: 'text.primary',
+              color: T.text,
               letterSpacing: '-0.02em',
+              fontFamily: T.font,
             }}
           >
             Institutional Trust & <Box component="span" sx={gradientTextAmber}>Decades of Operations</Box>
@@ -84,153 +104,117 @@ export default function TrustSection() {
           <Typography
             variant="body1"
             sx={{
-              color: 'text.secondary',
-              fontSize: { xs: '1rem', md: '1.1rem' },
-              lineHeight: 1.7,
+              color: T.textSecondary,
+              fontSize: 'clamp(0.85rem, 1vw, 0.95rem)',
+              lineHeight: 1.6,
+              maxWidth: '650px',
+              mx: 'auto',
+              fontFamily: T.font,
             }}
           >
             A proven track record of uncompromised service retention across India's most prestigious institutions.
           </Typography>
         </Box>
 
-        {/* Clients Grid */}
-        <Grid container spacing={3} sx={{ mb: 10 }}>
-          {clients.map((client, i) => {
-            const initials = client.name
-              .split(' ')
-              .slice(0, 2)
-              .map((w) => w[0])
-              .join('');
-            const years = new Date().getFullYear() - client.since;
-
-            return (
-              <Grid size={{ xs: 12, sm: 6, md: 4 }} key={i} className={`reveal reveal-delay-${(i % 3) + 1}`}>
-                <Card
+        {/* Clients Marquee (Elegant Clean Floating Logos) */}
+        <Box
+          className="reveal"
+          sx={{
+            width: '100%',
+            overflow: 'hidden',
+            py: 3,
+            mb: 8,
+            position: 'relative',
+            // Soft fading effect on the edges
+            '&::before, &::after': {
+              content: '""',
+              position: 'absolute',
+              top: 0,
+              width: { xs: 60, md: 180 },
+              height: '100%',
+              zIndex: 2,
+              pointerEvents: 'none',
+            },
+            '&::before': {
+              left: 0,
+              background: 'linear-gradient(to right, #ffffff, transparent)',
+            },
+            '&::after': {
+              right: 0,
+              background: 'linear-gradient(to left, #ffffff, transparent)',
+            },
+          }}
+        >
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              width: 'max-content',
+              animation: 'marquee 35s linear infinite',
+              '@keyframes marquee': {
+                '0%': { transform: 'translateX(0%)' },
+                '100%': { transform: 'translateX(-50%)' },
+              },
+              '&:hover': {
+                animationPlayState: 'paused',
+              },
+            }}
+          >
+            {/* Render the logos list twice for a seamless infinite loop */}
+            {[...clients, ...clients].map((client, i) => (
+              <Box
+                key={i}
+                sx={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  mx: { xs: 4, md: 6 },
+                  width: { xs: 150, md: 195 },
+                  height: 64,
+                  transition: T.transition,
+                }}
+              >
+                <Box
+                  component="img"
+                  src={client.logo}
+                  alt={client.name}
                   sx={{
-                    borderRadius: 3.5,
-                    border: '1px solid',
-                    borderColor: 'divider',
-                    boxShadow: 'none',
-                    backgroundColor: 'background.paper',
-                    height: '100%',
-                    transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+                    maxWidth: '100%',
+                    maxHeight: '100%',
+                    objectFit: 'contain',
+                    pointerEvents: 'none',
+                    opacity: 0.85,
+                    transition: T.transition,
                     '&:hover': {
-                      boxShadow: '0 8px 20px rgba(0, 0, 0, 0.04)',
-                      transform: 'translateY(-2px)',
-                      borderColor: 'warning.light',
-                      '& .client-logo-box': {
-                        transform: 'scale(1.04)',
-                        borderColor: 'warning.main',
-                      }
+                      opacity: 1,
+                      transform: 'scale(1.05)',
                     },
                   }}
-                >
-                  <CardContent sx={{ p: 2, display: 'flex', alignItems: 'center', gap: 2 }}>
-                    {/* Logo or Initials Container Box */}
-                    <Box
-                      className="client-logo-box"
-                      sx={{
-                        width: 60,
-                        height: 38,
-                        borderRadius: '8px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        backgroundColor: '#ffffff',
-                        border: '1px solid rgba(15, 23, 42, 0.08)',
-                        boxShadow: '0 1px 4px rgba(0, 0, 0, 0.01)',
-                        overflow: 'hidden',
-                        p: client.logo ? 0.5 : 0,
-                        flexShrink: 0,
-                        transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                      }}
-                    >
-                      {client.logo ? (
-                        <Box
-                          component="img"
-                          src={client.logo}
-                          alt={client.name}
-                          sx={{
-                            width: 'auto',
-                            height: 'auto',
-                            maxWidth: '100%',
-                            maxHeight: '24px', // Compact height normalization
-                            objectFit: 'contain',
-                          }}
-                        />
-                      ) : (
-                        <Typography
-                          sx={{
-                            fontWeight: 800,
-                            fontSize: '0.8rem',
-                            color: 'warning.main',
-                            letterSpacing: '0.05em',
-                          }}
-                        >
-                          {initials}
-                        </Typography>
-                      )}
-                    </Box>
+                />
+              </Box>
+            ))}
+          </Box>
+        </Box>
 
-                    {/* Info */}
-                    <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-                      <Typography
-                        variant="h6"
-                        sx={{
-                          fontWeight: 750,
-                          fontSize: '0.92rem',
-                          lineHeight: 1.25,
-                          mb: 0.25,
-                          whiteSpace: 'nowrap',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                          color: 'text.primary',
-                        }}
-                        title={client.name}
-                      >
-                        {client.name}
-                      </Typography>
-                      <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 500, fontSize: '0.72rem' }}>
-                        Serving since {client.since}
-                      </Typography>
-                    </Box>
-
-                    {/* Years indicator */}
-                    <Box sx={{ textAlign: 'right', minWidth: 48, flexShrink: 0 }}>
-                      <Typography variant="h5" sx={{ fontWeight: 800, color: 'warning.main', fontSize: '1.1rem', lineHeight: 1 }}>
-                        {years}+
-                      </Typography>
-                      <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.62rem', fontWeight: 500 }}>
-                        years
-                      </Typography>
-                    </Box>
-                  </CardContent>
-                </Card>
-              </Grid>
-            );
-          })}
-        </Grid>
-
-        {/* Alliances */}
+        {/* Alliances Card Container */}
         <Box
           className="reveal"
           sx={{
             p: { xs: 4, md: 5 },
-            borderRadius: 5,
-            border: '1px solid',
-            borderColor: 'divider',
-            backgroundColor: 'background.paper',
+            borderRadius: T.radius,
+            border: `1px solid ${T.border}`,
+            backgroundColor: T.cardBg,
             textAlign: 'center',
           }}
         >
-          <Typography variant="h5" sx={{ fontWeight: 800, mb: 1, fontSize: '1.35rem' }}>
+          <Typography variant="h5" sx={{ fontWeight: 800, mb: 1, fontSize: '1.25rem', color: T.text, fontFamily: T.font, letterSpacing: '-0.01em' }}>
             Strategic Alliances
           </Typography>
-          <Typography variant="body2" sx={{ color: 'text.secondary', mb: 4, maxWidth: 600, mx: 'auto' }}>
+          <Typography variant="body2" sx={{ color: T.textSecondary, mb: 4, maxWidth: 600, mx: 'auto', fontFamily: T.font }}>
             Validated by global development bodies and industry leaders.
           </Typography>
 
-          <Grid container spacing={2} sx={{ justifyContent: 'center' }}>
+          <Grid container spacing={2.5} sx={{ justifyContent: 'center' }}>
             {alliances.map((ally, i) => (
               <Grid size={{ xs: 12, sm: 6, md: 4 }} key={i} sx={{ display: 'flex' }}>
                 <Box
@@ -239,21 +223,20 @@ export default function TrustSection() {
                     alignItems: 'center',
                     gap: 2,
                     px: 3,
-                    py: 2,
-                    borderRadius: 3,
-                    border: '1px solid',
-                    borderColor: 'divider',
+                    py: 2.25,
+                    borderRadius: T.radiusSm,
+                    border: '1.5px solid rgba(15, 23, 42, 0.05)',
                     backgroundColor: '#ffffff',
                     width: '100%',
-                    transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+                    transition: T.transition,
                     '&:hover': {
-                      borderColor: 'primary.main',
-                      backgroundColor: 'rgba(46, 204, 113, 0.03)',
-                      boxShadow: '0 4px 15px rgba(46, 204, 113, 0.05)',
+                      borderColor: T.amber,
+                      backgroundColor: T.amberLight,
+                      boxShadow: '0 4px 20px -5px rgba(212, 168, 67, 0.12)',
                       transform: 'translateY(-2px)',
                       '& .alliance-icon': {
-                        transform: 'scale(1.1) rotate(15deg)',
-                        color: 'primary.main',
+                        transform: 'scale(1.1) rotate(10deg)',
+                        color: T.amber,
                       }
                     },
                   }}
@@ -261,20 +244,21 @@ export default function TrustSection() {
                   <PublicIcon
                     className="alliance-icon"
                     sx={{
-                      color: 'primary.light',
-                      fontSize: '1.4rem',
+                      color: T.amber,
+                      fontSize: '1.35rem',
                       flexShrink: 0,
-                      transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+                      transition: T.transition,
                     }}
                   />
                   <Typography
                     variant="body2"
                     sx={{
                       fontWeight: 700,
-                      color: 'text.primary',
+                      color: T.text,
                       textAlign: 'left',
                       lineHeight: 1.35,
-                      fontSize: '0.88rem',
+                      fontSize: '0.85rem',
+                      fontFamily: T.font,
                     }}
                   >
                     {ally}

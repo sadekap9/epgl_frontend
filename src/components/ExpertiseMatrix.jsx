@@ -50,7 +50,7 @@ export default function ExpertiseMatrix() {
       component="section"
       id="expertise"
       sx={{
-        py: { xs: 8, md: 11 },
+        py: { xs: 6, md: 8 },
         backgroundColor: '#ffffff',
         position: 'relative',
         overflow: 'hidden',
@@ -104,7 +104,7 @@ export default function ExpertiseMatrix() {
           <Typography
             variant="h2"
             sx={{
-              fontSize: { xs: '2.1rem', sm: '2.5rem', md: '2.85rem' },
+              fontSize: { xs: '1.85rem', sm: '2.2rem', md: '2.5rem' },
               fontWeight: 900,
               mb: 2,
               color: '#0f172a',
@@ -118,7 +118,7 @@ export default function ExpertiseMatrix() {
             variant="body1"
             sx={{
               color: '#64748b',
-              fontSize: { xs: '0.95rem', md: '1.05rem' },
+              fontSize: { xs: '0.95rem', md: '1.02rem' },
               lineHeight: 1.6,
               maxWidth: '640px',
               mx: 'auto',
@@ -224,7 +224,7 @@ export default function ExpertiseMatrix() {
                     sx={{
                       fontWeight: 800,
                       mb: 1.5,
-                      fontSize: '1.15rem',
+                      fontSize: '1.02rem',
                       color: '#0f172a',
                       letterSpacing: '-0.01em',
                     }}

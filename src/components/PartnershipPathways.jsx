@@ -18,11 +18,14 @@ import {
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlined';
 import CheckIcon from '@mui/icons-material/Check';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import WaterDropIcon from '@mui/icons-material/WaterDrop';
+import ParkIcon from '@mui/icons-material/Park';
+import WbSunnyIcon from '@mui/icons-material/WbSunny';
 
 const pathways = [
   {
     id: 'waas',
-    icon: '💧',
+    icon: WaterDropIcon,
     title: 'Workplace Hydration & Pantry Management (WaaS)',
     desc: 'Transition your commercial spaces to our Water-as-a-Service model with a single, predictable monthly subscription.',
     features: [
@@ -37,7 +40,7 @@ const pathways = [
   },
   {
     id: 'forestry',
-    icon: '🌳',
+    icon: ParkIcon,
     title: 'Private Forestry & Indie Landscape Management',
     desc: 'Turn idle landbanks into carbon-offsetting green assets for ₹499/sq.yd. over a managed 3-year cycle.',
     features: [
@@ -52,7 +55,7 @@ const pathways = [
   },
   {
     id: 'csr',
-    icon: '☀️',
+    icon: WbSunnyIcon,
     title: 'Strategic CSR Infrastructure & Micro-Environments',
     desc: 'Deploy audited, high-impact CSR capital into self-contained community utility hubs.',
     features: [
@@ -146,7 +149,7 @@ export default function PartnershipPathways() {
   ];
 
   return (
-    <Box component="section" id="partners" sx={{ py: { xs: 10, md: 14 }, backgroundColor: '#ffffff' }}>
+    <Box component="section" id="partners" sx={{ py: { xs: 5, md: 7 }, backgroundColor: '#ffffff' }}>
       <Container maxWidth="lg">
         {/* Header */}
         <Box
@@ -155,7 +158,7 @@ export default function PartnershipPathways() {
             textAlign: 'center',
             maxWidth: 720,
             mx: 'auto',
-            mb: { xs: 6, md: 8 },
+            mb: { xs: 4, md: 5 },
           }}
         >
           <Box
@@ -181,7 +184,7 @@ export default function PartnershipPathways() {
           <Typography
             variant="h2"
             sx={{
-              fontSize: { xs: '2rem', sm: '2.5rem', md: '2.75rem' },
+              fontSize: { xs: '1.8rem', sm: '2.2rem', md: '2.4rem' },
               fontWeight: 800,
               mb: 2,
               color: 'text.primary',
@@ -194,8 +197,10 @@ export default function PartnershipPathways() {
             variant="body1"
             sx={{
               color: 'text.secondary',
-              fontSize: { xs: '1rem', md: '1.1rem' },
-              lineHeight: 1.7,
+              fontSize: { xs: '0.95rem', md: '1.02rem' },
+              lineHeight: 1.6,
+              maxWidth: '650px',
+              mx: 'auto',
             }}
           >
             Three proven models engineered for zero-headache institutional partnerships.
@@ -203,50 +208,49 @@ export default function PartnershipPathways() {
         </Box>
 
         {/* Pathway Cards Grid */}
-        <Grid container spacing={4} sx={{ mb: 10 }}>
+        <Grid container spacing={3} sx={{ mb: 6 }}>
           {pathways.map((pw, i) => (
             <Grid size={{ xs: 12, md: 4 }} key={pw.id} className={`reveal reveal-delay-${i + 1}`}>
               <Card
                 sx={{
                   height: '100%',
-                  borderRadius: 5,
+                  borderRadius: '16px',
                   border: '1px solid',
                   borderColor: 'divider',
                   boxShadow: 'none',
                   backgroundColor: 'background.paper',
                   transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
                   '&:hover': {
-                    transform: 'translateY(-6px)',
-                    boxShadow: '0 12px 30px rgba(0, 0, 0, 0.05)',
+                    transform: 'translateY(-4px)',
+                    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.04)',
                     borderColor: pw.color,
                   },
                 }}
               >
-                <CardContent sx={{ p: 4, display: 'flex', flexDirection: 'column', height: '100%' }}>
+                <CardContent sx={{ p: 3, display: 'flex', flexDirection: 'column', height: '100%' }}>
                   <Box
                     sx={{
-                      width: 48,
-                      height: 48,
-                      borderRadius: 2.5,
+                      width: 44,
+                      height: 44,
+                      borderRadius: '8px',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       backgroundColor: pw.bgColor,
-                      fontSize: '1.5rem',
-                      mb: 3,
+                      mb: 2,
                     }}
                   >
-                    {pw.icon}
+                    <pw.icon sx={{ fontSize: '1.35rem', color: '#000000' }} />
                   </Box>
-                  <Typography variant="h5" component="h3" sx={{ fontWeight: 800, mb: 2, fontSize: '1.25rem' }}>
+                  <Typography variant="h5" component="h3" sx={{ fontWeight: 800, mb: 1.25, fontSize: '1.25rem' }}>
                     {pw.title}
                   </Typography>
-                  <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3.5, lineHeight: 1.6 }}>
+                  <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2, lineHeight: 1.6 }}>
                     {pw.desc}
                   </Typography>
-                  <Stack spacing={2} sx={{ mt: 'auto' }}>
+                  <Stack spacing={1.5} sx={{ mt: 'auto' }}>
                     {pw.features.map((f, j) => (
-                      <Box key={j} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
+                      <Box key={j} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.25 }}>
                         <Box sx={{ color: pw.color, display: 'inline-flex', mt: 0.25 }}>
                           <CheckIcon sx={{ fontSize: '1.1rem', strokeWidth: 2 }} />
                         </Box>
@@ -266,20 +270,20 @@ export default function PartnershipPathways() {
         <Box
           className="reveal"
           sx={{
-            p: { xs: 4, md: 6 },
-            borderRadius: 5,
+            p: { xs: 2.5, md: 3.5 },
+            borderRadius: '16px',
             border: '1px solid',
             borderColor: 'divider',
             backgroundColor: 'background.paper',
-            mb: 10,
+            mb: 6,
           }}
         >
           <Typography
             variant="h4"
             sx={{
               fontWeight: 800,
-              fontSize: { xs: '1.5rem', md: '1.8rem' },
-              mb: 5,
+              fontSize: { xs: '1.35rem', md: '1.6rem' },
+              mb: 3.5,
               textAlign: 'center',
             }}
           >
@@ -289,21 +293,21 @@ export default function PartnershipPathways() {
           <Grid container spacing={4} sx={{ position: 'relative' }}>
             {steps.map((step, i) => (
               <Grid size={{ xs: 12, md: 4 }} key={i} sx={{ position: 'relative' }}>
-                <Box sx={{ pr: { md: 4 } }}>
+                <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', px: { xs: 2, md: 4 } }}>
                   <Typography
                     variant="h2"
                     sx={{
                       fontWeight: 900,
                       color: 'primary.light',
                       opacity: 0.3,
-                      fontSize: '3.5rem',
+                      fontSize: '3rem',
                       lineHeight: 1,
                       mb: 1.5,
                     }}
                   >
                     {step.num}
                   </Typography>
-                  <Typography variant="h6" sx={{ fontWeight: 750, mb: 1, fontSize: '1.15rem' }}>
+                  <Typography variant="h6" sx={{ fontWeight: 750, mb: 1, fontSize: '1.05rem' }}>
                     {step.title}
                   </Typography>
                   <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.6 }}>
@@ -347,7 +351,7 @@ export default function PartnershipPathways() {
           >
             <CardContent sx={{ p: { xs: 3, md: 4.5 } }}>
               <Box sx={{ mb: 4 }}>
-                <Typography variant="h5" sx={{ fontWeight: 800, fontSize: '1.35rem', mb: 1 }}>
+                <Typography variant="h5" sx={{ fontWeight: 800, fontSize: '1.2rem', mb: 1 }}>
                   Initiate Your Institutional Onboarding
                 </Typography>
                 <Typography variant="body2" sx={{ color: 'text.secondary' }}>
@@ -449,7 +453,7 @@ export default function PartnershipPathways() {
                                   alignItems: 'center',
                                   px: 2,
                                   py: 0.5,
-                                  borderRadius: '10px',
+                                  borderRadius: '12px',
                                   border: '1px solid',
                                   borderColor: form.objectives.includes(obj) ? 'primary.main' : 'rgba(0,0,0,0.08)',
                                   backgroundColor: form.objectives.includes(obj) ? 'rgba(46, 204, 113, 0.03)' : 'transparent',
@@ -498,7 +502,7 @@ export default function PartnershipPathways() {
                                       alignItems: 'center',
                                       px: 1.5,
                                       py: 0.5,
-                                      borderRadius: '10px',
+                                      borderRadius: '12px',
                                       border: '1px solid',
                                       borderColor: form.footprint === opt ? 'primary.main' : 'rgba(0,0,0,0.08)',
                                       backgroundColor: form.footprint === opt ? 'rgba(46, 204, 113, 0.03)' : 'transparent',
@@ -536,7 +540,7 @@ export default function PartnershipPathways() {
                         size="large"
                         fullWidth
                         sx={{
-                          py: 1.8,
+                          py: 1.4,
                           borderRadius: '12px',
                           background: 'linear-gradient(135deg, #2ecc71 0%, #27ae60 100%)',
                           color: '#ffffff',

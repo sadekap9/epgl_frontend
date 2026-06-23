@@ -1,6 +1,6 @@
-import { Box, Container, Grid, Typography, Card, CardContent, Button, Avatar } from '@mui/material';
+import { Box, Container, Grid, Typography, Card, CardContent, Button } from '@mui/material';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import foundationLogo from '../assets/logos/EPG Foundation For Development.png';
+import CorporateFareIcon from '@mui/icons-material/CorporateFare';
 
 const timeline = [
   {
@@ -43,8 +43,8 @@ export default function AboutUs() {
       component="section"
       id="about"
       sx={{
-        pt: { xs: 8, md: 11 },
-        pb: { xs: 4, md: 6 },
+        pt: { xs: 6, md: 8 },
+        pb: { xs: 3, md: 4 },
         backgroundColor: '#ffffff',
         position: 'relative',
         overflow: 'hidden',
@@ -90,7 +90,7 @@ export default function AboutUs() {
           <Typography
             variant="h2"
             sx={{
-              fontSize: { xs: '2.1rem', sm: '2.5rem', md: '2.85rem' },
+              fontSize: { xs: '1.85rem', sm: '2.2rem', md: '2.5rem' },
               fontWeight: 900,
               mb: 3,
               color: '#0f172a',
@@ -104,8 +104,9 @@ export default function AboutUs() {
             variant="body1"
             sx={{
               color: '#475569',
-              fontSize: { xs: '0.95rem', md: '1.05rem' },
-              lineHeight: 1.75,
+              fontSize: { xs: '0.95rem', md: '1.02rem' },
+              lineHeight: 1.6,
+              maxWidth: '720px',
             }}
           >
             EPGL bridges the gap between corporate efficiency and environmental survival.
@@ -116,7 +117,7 @@ export default function AboutUs() {
         </Box>
 
         {/* Dual Engine Cards */}
-        <Grid container spacing={3.5} sx={{ mb: 8 }}>
+        <Grid container spacing={3.5} sx={{ mb: 6 }}>
           <Grid size={{ xs: 12, md: 6 }}>
             <Card
               className="reveal reveal-delay-1"
@@ -249,12 +250,7 @@ export default function AboutUs() {
                     p: 0.5,
                   }}
                 >
-                  <Box
-                    component="img"
-                    src={foundationLogo}
-                    alt="EPG Foundation for Development"
-                    sx={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                  />
+                  <CorporateFareIcon sx={{ fontSize: 28, color: 'text.primary' }} />
                 </Box>
                 <Typography variant="h5" sx={{ fontWeight: 800, mb: 1.5, fontSize: '1.25rem', color: '#0f172a' }}>
                   Foundation for Development
@@ -273,11 +269,11 @@ export default function AboutUs() {
       <Box
         sx={{
           backgroundColor: '#0d1117',
-          py: { xs: 8, md: 12 },
+          py: { xs: 6, md: 9 },
           position: 'relative',
           borderTop: '1px solid rgba(255, 255, 255, 0.06)',
           borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
-          mb: { xs: 8, md: 12 },
+          mb: { xs: 6, md: 9 },
         }}
       >
         <Container maxWidth="lg">
@@ -285,8 +281,8 @@ export default function AboutUs() {
             variant="h4"
             sx={{
               fontWeight: 900,
-              fontSize: { xs: '1.8rem', md: '2.4rem' },
-              mb: 6,
+              fontSize: { xs: '1.6rem', md: '2.1rem' },
+              mb: 4.5,
               color: '#ffffff',
               letterSpacing: '-0.03em',
               textAlign: 'center',
@@ -322,7 +318,7 @@ export default function AboutUs() {
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   width: '100%',
-                  mb: { xs: 6, md: 8 },
+                  mb: { xs: 4, md: 5 },
                   '&:last-child': { mb: 0 },
                   pl: { xs: 5, md: 0 },
                   '&:hover .timeline-dot': {
@@ -336,8 +332,8 @@ export default function AboutUs() {
                     borderColor: 'rgba(212, 168, 67, 0.4)',
                     boxShadow: '0 15px 35px -10px rgba(212, 168, 67, 0.15)',
                     transform: {
-                      xs: 'translateX(6px)',
-                      md: i % 2 === 0 ? 'translateX(-8px)' : 'translateX(8px)',
+                      xs: 'translateY(-2px)',
+                      md: i % 2 === 0 ? 'translateX(-6px)' : 'translateX(6px)',
                     },
                   },
                 }}
@@ -386,7 +382,7 @@ export default function AboutUs() {
                       component="span"
                       sx={{
                         fontWeight: 850,
-                        fontSize: '0.95rem',
+                        fontSize: '0.85rem',
                         color: '#d4a843',
                         display: 'inline-flex',
                         alignItems: 'center',
@@ -406,7 +402,7 @@ export default function AboutUs() {
                       component="h4"
                       sx={{
                         fontWeight: 800,
-                        fontSize: '1.15rem',
+                        fontSize: '1.05rem',
                         mb: 1,
                         color: '#ffffff',
                         letterSpacing: '-0.01em',
@@ -414,7 +410,7 @@ export default function AboutUs() {
                     >
                       {item.title}
                     </Typography>
-                    <Typography variant="body2" sx={{ color: '#cbd5e1', lineHeight: 1.6, fontSize: '0.875rem' }}>
+                    <Typography variant="body2" sx={{ color: '#cbd5e1', lineHeight: 1.6, fontSize: '0.85rem' }}>
                       {item.desc}
                     </Typography>
                   </Box>
@@ -433,7 +429,7 @@ export default function AboutUs() {
                       variant="h1"
                       sx={{
                         fontWeight: 900,
-                        fontSize: '7rem',
+                        fontSize: '5.8rem',
                         background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%)',
                         WebkitBackgroundClip: 'text',
                         WebkitTextFillColor: 'transparent',
@@ -464,7 +460,7 @@ export default function AboutUs() {
                       variant="h1"
                       sx={{
                         fontWeight: 900,
-                        fontSize: '7rem',
+                        fontSize: '5.8rem',
                         background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%)',
                         WebkitBackgroundClip: 'text',
                         WebkitTextFillColor: 'transparent',
@@ -497,7 +493,7 @@ export default function AboutUs() {
                       component="span"
                       sx={{
                         fontWeight: 850,
-                        fontSize: '0.95rem',
+                        fontSize: '0.85rem',
                         color: '#d4a843',
                         display: 'inline-flex',
                         alignItems: 'center',
@@ -517,7 +513,7 @@ export default function AboutUs() {
                       component="h4"
                       sx={{
                         fontWeight: 800,
-                        fontSize: '1.15rem',
+                        fontSize: '1.05rem',
                         mb: 1,
                         color: '#ffffff',
                         letterSpacing: '-0.01em',
@@ -525,7 +521,7 @@ export default function AboutUs() {
                     >
                       {item.title}
                     </Typography>
-                    <Typography variant="body2" sx={{ color: '#cbd5e1', lineHeight: 1.6, fontSize: '0.875rem' }}>
+                    <Typography variant="body2" sx={{ color: '#cbd5e1', lineHeight: 1.6, fontSize: '0.85rem' }}>
                       {item.desc}
                     </Typography>
                   </Box>
@@ -640,7 +636,7 @@ export default function AboutUs() {
                 variant="h4"
                 sx={{
                   fontWeight: 900,
-                  fontSize: '1.6rem',
+                  fontSize: '1.4rem',
                   color: '#0f172a',
                   letterSpacing: '-0.02em',
                   mb: 0.5,
@@ -656,7 +652,7 @@ export default function AboutUs() {
                   fontWeight: 700,
                   textTransform: 'uppercase',
                   letterSpacing: '0.08em',
-                  fontSize: '0.8rem',
+                  fontSize: '0.75rem',
                   mb: 3,
                 }}
               >
@@ -735,7 +731,7 @@ export default function AboutUs() {
                   variant="h5"
                   sx={{
                     fontWeight: 850,
-                    fontSize: '1.25rem',
+                    fontSize: '1.1rem',
                     color: '#0f172a',
                     letterSpacing: '-0.02em',
                     mb: 2,

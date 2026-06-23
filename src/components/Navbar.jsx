@@ -14,10 +14,11 @@ import {
   Container,
   useTheme,
   useMediaQuery,
+  SvgIcon,
 } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
-import logo from '../assets/logos/EPGL LOGO.png';
+import ApartmentIcon from '@mui/icons-material/Apartment';
 
 const navLinks = [
   { label: 'HOME', href: '#home' },
@@ -32,7 +33,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const isMobile = useMediaQuery(theme.breakpoints.down('lg'));
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
@@ -62,7 +63,7 @@ export default function Navbar() {
     <Box sx={{ width: 280, p: 3, height: '100%', display: 'flex', flexDirection: 'column' }}>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4 }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-          <img src={logo} alt="EPGL Logo" style={{ height: 32 }} />
+          <ApartmentIcon sx={{ fontSize: 32, color: '#000000' }} />
           <Typography variant="h6" sx={{ fontWeight: 800, color: 'primary.main', letterSpacing: -0.5 }}>
             EPGL
           </Typography>
@@ -111,7 +112,7 @@ export default function Navbar() {
         borderBottom: '1px solid rgba(0, 0, 0, 0.08)',
         boxShadow: scrolled ? '0 10px 30px -10px rgba(0,0,0,0.08)' : '0 4px 20px -10px rgba(0,0,0,0.04)',
         transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-        py: scrolled ? 0.75 : 1.25,
+        py: scrolled ? 0.5 : 1,
       }}
     >
       <Container maxWidth="lg">
@@ -129,7 +130,7 @@ export default function Navbar() {
               cursor: 'pointer',
             }}
           >
-            <img src={logo} alt="EPGL Logo" style={{ height: 42, width: 'auto', transition: 'height 0.3s' }} />
+            <ApartmentIcon sx={{ fontSize: 38, color: '#000000', transition: 'font-size 0.3s' }} />
             <Box sx={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
               <Typography variant="h6" sx={{ fontWeight: 850, color: 'text.primary', letterSpacing: -0.5, fontSize: '1.25rem' }}>
                 EPGL
@@ -142,7 +143,7 @@ export default function Navbar() {
 
           {/* Desktop Nav Links */}
           {!isMobile && (
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.25 }}>
               {navLinks.map((link) => (
                 <Button
                   key={link.href}
@@ -152,8 +153,8 @@ export default function Navbar() {
                     fontWeight: 650,
                     fontSize: '0.82rem',
                     letterSpacing: '0.04em',
-                    px: 1.75,
-                    py: 1,
+                    px: 1.25,
+                    py: 0.75,
                     '&:hover': {
                       color: 'primary.main',
                       backgroundColor: 'transparent',
@@ -168,9 +169,9 @@ export default function Navbar() {
                 color="primary"
                 onClick={(e) => handleNavClick(e, '#service-request')}
                 sx={{
-                  ml: 2,
-                  px: 2.75,
-                  py: 1.25,
+                  ml: 1.5,
+                  px: 2,
+                  py: 1,
                   fontSize: '0.85rem',
                   fontWeight: 700,
                   letterSpacing: '0.03em',

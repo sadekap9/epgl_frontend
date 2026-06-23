@@ -57,7 +57,7 @@ export default function ConversionUtilities() {
       component="section"
       id="conversion"
       sx={{
-        py: { xs: 10, md: 14 },
+        py: { xs: 7, md: 10 },
         backgroundColor: '#090d16',
         position: 'relative',
         overflow: 'hidden',
@@ -122,7 +122,7 @@ export default function ConversionUtilities() {
           <Typography
             variant="h2"
             sx={{
-              fontSize: { xs: '2.2rem', sm: '2.75rem', md: '3rem' },
+              fontSize: { xs: '1.9rem', sm: '2.35rem', md: '2.6rem' },
               fontWeight: 900,
               mb: 2,
               color: '#ffffff',
@@ -136,9 +136,9 @@ export default function ConversionUtilities() {
             variant="body1"
             sx={{
               color: '#94a3b8',
-              fontSize: { xs: '1rem', md: '1.1rem' },
-              lineHeight: 1.7,
-              maxWidth: 600,
+              fontSize: { xs: '0.95rem', md: '1.02rem' },
+              lineHeight: 1.6,
+              maxWidth: '650px',
               mx: 'auto',
             }}
           >
@@ -166,7 +166,7 @@ export default function ConversionUtilities() {
                 },
               }}
             >
-              <CardContent sx={{ p: { xs: 4, md: 5 } }}>
+              <CardContent sx={{ p: { xs: 3, md: 3.5 } }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 2.5, mb: 4 }}>
                   <Box
                     sx={{
@@ -185,7 +185,7 @@ export default function ConversionUtilities() {
                     <WaterDropIcon sx={{ fontSize: '1.6rem' }} />
                   </Box>
                   <Box>
-                    <Typography variant="h5" sx={{ fontWeight: 800, fontSize: '1.35rem', color: '#ffffff', mb: 0.5 }}>
+                    <Typography variant="h5" sx={{ fontWeight: 800, fontSize: '1.2rem', color: '#ffffff', mb: 0.5 }}>
                       Enterprise Water Audit
                     </Typography>
                     <Typography variant="body2" sx={{ color: '#94a3b8', fontSize: '0.85rem' }}>
@@ -352,7 +352,7 @@ export default function ConversionUtilities() {
                       size="large"
                       fullWidth
                       sx={{
-                        py: 1.8,
+                        py: 1.4,
                         borderRadius: '14px',
                         background: 'linear-gradient(135deg, #3498db 0%, #2980b9 100%)',
                         color: '#ffffff',
@@ -405,7 +405,7 @@ export default function ConversionUtilities() {
                             color: '#ffffff',
                             lineHeight: 1.1,
                             fontFamily: '"Outfit", sans-serif',
-                            fontSize: { xs: '1.75rem', sm: '2rem' },
+                            fontSize: { xs: '1.55rem', sm: '1.75rem' },
                           }}
                         >
                           ₹{waterResult.monthly.toLocaleString('en-IN')}
@@ -422,7 +422,7 @@ export default function ConversionUtilities() {
                             color: '#ffffff',
                             lineHeight: 1.1,
                             fontFamily: '"Outfit", sans-serif',
-                            fontSize: { xs: '1.75rem', sm: '2rem' },
+                            fontSize: { xs: '1.55rem', sm: '1.75rem' },
                           }}
                         >
                           ₹{waterResult.annual.toLocaleString('en-IN')}
@@ -475,7 +475,7 @@ export default function ConversionUtilities() {
                 },
               }}
             >
-              <CardContent sx={{ p: { xs: 4, md: 5 } }}>
+              <CardContent sx={{ p: { xs: 3, md: 3.5 } }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 2.5, mb: 4 }}>
                   <Box
                     sx={{
@@ -494,7 +494,7 @@ export default function ConversionUtilities() {
                     <ForestIcon sx={{ fontSize: '1.6rem' }} />
                   </Box>
                   <Box>
-                    <Typography variant="h5" sx={{ fontWeight: 800, fontSize: '1.35rem', color: '#ffffff', mb: 0.5 }}>
+                    <Typography variant="h5" sx={{ fontWeight: 800, fontSize: '1.2rem', color: '#ffffff', mb: 0.5 }}>
                       Private Land ROI Engine
                     </Typography>
                     <Typography variant="body2" sx={{ color: '#94a3b8', fontSize: '0.85rem' }}>
@@ -628,7 +628,7 @@ export default function ConversionUtilities() {
                       size="large"
                       fullWidth
                       sx={{
-                        py: 1.8,
+                        py: 1.4,
                         borderRadius: '14px',
                         background: 'linear-gradient(135deg, #2ecc71 0%, #27ae60 100%)',
                         color: '#ffffff',
@@ -681,7 +681,7 @@ export default function ConversionUtilities() {
                             color: '#ffffff',
                             lineHeight: 1.1,
                             fontFamily: '"Outfit", sans-serif',
-                            fontSize: { xs: '1.75rem', sm: '2rem' },
+                            fontSize: { xs: '1.55rem', sm: '1.75rem' },
                           }}
                         >
                           {landResult.treeCount.toLocaleString('en-IN')}
@@ -698,7 +698,7 @@ export default function ConversionUtilities() {
                             color: '#ffffff',
                             lineHeight: 1.1,
                             fontFamily: '"Outfit", sans-serif',
-                            fontSize: { xs: '1.75rem', sm: '2rem' },
+                            fontSize: { xs: '1.55rem', sm: '1.75rem' },
                           }}
                         >
                           {landResult.carbonTons} T
@@ -715,7 +715,7 @@ export default function ConversionUtilities() {
                             color: '#ffffff',
                             lineHeight: 1.1,
                             fontFamily: '"Outfit", sans-serif',
-                            fontSize: { xs: '1.75rem', sm: '2rem' },
+                            fontSize: { xs: '1.55rem', sm: '1.75rem' },
                           }}
                         >
                           ₹{landResult.assetValue.toLocaleString('en-IN')}
@@ -732,7 +732,7 @@ export default function ConversionUtilities() {
                             color: '#ffffff',
                             lineHeight: 1.1,
                             fontFamily: '"Outfit", sans-serif',
-                            fontSize: { xs: '1.75rem', sm: '2rem' },
+                            fontSize: { xs: '1.55rem', sm: '1.75rem' },
                           }}
                         >
                           ₹{landResult.investmentCost.toLocaleString('en-IN')}
